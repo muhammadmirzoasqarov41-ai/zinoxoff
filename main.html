@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zinox Official | Digital Service Studio</title>
+  <style>
+    :root {
+      --bg: #f4f8ff;
+      --ink: #101c2b;
+      --muted: #5c6b7e;
+      --surface: #ffffff;
+      --surface-2: #ecf5ff;
+      --brand: #0e9b7b;
+      --brand-2: #ff7e2a;
+      --line: #d5e2ef;
+      --danger: #c0392b;
+      --shadow: 0 16px 34px rgba(10, 28, 46, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #d9fff2 0%, transparent 28%),
+        radial-gradient(circle at 90% 0%, #ffe8d6 0%, transparent 24%),
+        var(--bg);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1160px, 92vw);
+      margin: 0 auto;
+      padding: 20px 0 40px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+    }
+
+    .logo {
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      font-size: 1.1rem;
+    }
+
+    .logo span { color: var(--brand); }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-btn,
+    .btn {
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      transition: 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .link-btn {
+      font-size: 0.84rem;
+      padding: 8px 10px;
+      color: #1c3046;
+      background: #edf4fb;
+      border: 1px solid #dbe7f3;
+    }
+
+    .btn { padding: 11px 14px; }
+    .btn:hover,
+    .link-btn:hover { transform: translateY(-1px); }
+
+    .btn.primary {
+      background: linear-gradient(120deg, var(--brand), #0a7a64);
+      color: #fff;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+    }
+
+    .btn.secondary {
+      background: #edf4fb;
+      color: #1c3046;
+      border: 1px solid #dbe7f3;
+    }
+
+    .hero {
+      margin-top: 14px;
+      border-radius: 24px;
+      background: linear-gradient(130deg, #0f1f34 0%, #163c63 56%, #0b826d 100%);
+      color: #fff;
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(3px);
+      opacity: 0.27;
+      animation: float 9s ease-in-out infinite;
+    }
+
+    .blob.a {
+      width: 260px;
+      height: 260px;
+      background: #3cf0be;
+      top: -100px;
+      right: -40px;
+    }
+
+    .blob.b {
+      width: 190px;
+      height: 190px;
+      background: #ffb97f;
+      bottom: -90px;
+      left: 20%;
+      animation-delay: 1.2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-12px) translateX(6px); }
+    }
+
+    .hero h1 {
+      font-size: clamp(1.95rem, 3.4vw, 3rem);
+      max-width: 740px;
+      line-height: 1.12;
+      letter-spacing: 0.2px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero p {
+      margin-top: 12px;
+      max-width: 700px;
+      color: #cfe2f7;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .metrics {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(90px, 1fr));
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .metric {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .metric small { color: #cfe2f7; font-size: 0.78rem; }
+    .metric strong { display: block; margin-top: 5px; font-size: 1.15rem; }
+
+    .grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-top h2 { font-size: 1.35rem; }
+
+    .muted { color: var(--muted); }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .chip {
+      border: 1px solid #d7e4f1;
+      background: #f1f7fd;
+      color: #1e3550;
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: #d9fff2;
+      border-color: #b7f0de;
+      color: #085f4a;
+    }
+
+    .search {
+      width: 100%;
+      border: 1px solid #ceddea;
+      border-radius: 10px;
+      padding: 10px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .search:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(14, 155, 123, 0.15);
+    }
+
+    .services {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .service {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: linear-gradient(165deg, #ffffff, #f6fbff);
+      transition: 0.2s ease;
+    }
+
+    .service:hover { transform: translateY(-2px); }
+    .service h3 { font-size: 1.03rem; }
+
+    .service .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #36506b;
+    }
+
+    .service .tag {
+      font-size: 0.75rem;
+      font-weight: 900;
+      background: #ecfff8;
+      color: #0b6b55;
+      border: 1px solid #caefe3;
+      border-radius: 999px;
+      padding: 4px 8px;
+      margin-top: 8px;
+      display: inline-block;
+    }
+
+    .kalk {
+      margin-top: 12px;
+      border-top: 1px dashed #d9e5f1;
+      padding-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .control,
+    .input {
+      width: 100%;
+      border: 1px solid #ceddea;
+      border-radius: 10px;
+      padding: 10px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .control:focus,
+    .input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(14, 155, 123, 0.15);
+    }
+
+    .price-box {
+      margin-top: 6px;
+      border: 1px solid #d7e5f3;
+      background: #f5fbff;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.94rem;
+      display: grid;
+      gap: 5px;
+    }
+
+    .price-box strong { color: #095f4a; }
+
+    .contact-grid {
+      display: grid;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .contact-item {
+      border: 1px solid #dce8f4;
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8fcff;
+      word-break: break-word;
+      font-weight: 700;
+    }
+
+    .contact-item a { color: #0b6d59; text-decoration: none; }
+
+    .faq {
+      margin-top: 12px;
+      border-top: 1px dashed #d8e5f2;
+      padding-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .faq-item {
+      border: 1px solid #dce8f4;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fbfdff;
+    }
+
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 10px;
+      font-weight: 800;
+      color: #20344a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-body {
+      padding: 0 10px;
+      max-height: 0;
+      overflow: hidden;
+      color: #4d6278;
+      transition: max-height 0.28s ease, padding 0.28s ease;
+      font-size: 0.9rem;
+    }
+
+    .faq-item.open .faq-body {
+      max-height: 120px;
+      padding: 0 10px 10px;
+    }
+
+    .chat {
+      margin-top: 14px;
+      border: 1px solid #dce8f4;
+      border-radius: 12px;
+      padding: 10px;
+      background: #f6fbff;
+    }
+
+    .chat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .status {
+      font-size: 0.78rem;
+      font-weight: 900;
+      border-radius: 999px;
+      padding: 5px 9px;
+      background: #ffe7dc;
+      color: #893023;
+    }
+
+    .messages {
+      height: 240px;
+      overflow-y: auto;
+      border: 1px solid #e0ebf6;
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px;
+      display: grid;
+      gap: 7px;
+    }
+
+    .msg {
+      font-size: 0.88rem;
+      padding: 7px 9px;
+      border-radius: 9px;
+      max-width: 88%;
+      animation: pop 0.2s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .msg.mine {
+      justify-self: end;
+      background: #dcfaef;
+      color: #0d654f;
+    }
+
+    .msg.other {
+      justify-self: start;
+      background: #edf4fb;
+      color: #1f354d;
+    }
+
+    .msg small {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.72rem;
+      opacity: 0.72;
+    }
+
+    .typing {
+      font-size: 0.78rem;
+      color: #577089;
+      min-height: 16px;
+      margin-top: 6px;
+    }
+
+    .chat-controls { margin-top: 8px; display: grid; gap: 8px; }
+    .chat-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+
+    .reviews {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .review {
+      border: 1px solid #dce8f4;
+      border-radius: 12px;
+      padding: 10px;
+      background: #fff;
+      color: #334c63;
+      font-size: 0.89rem;
+    }
+
+    .review strong { color: #11293f; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 19, 33, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
+    }
+
+    .modal.active { display: flex; }
+
+    .modal-card {
+      width: min(520px, 100%);
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #dce8f4;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      animation: pop 0.2s ease;
+    }
+
+    .modal-card h3 { margin-bottom: 8px; }
+
+    .modal-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tiny {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .services { grid-template-columns: 1fr; }
+      .reviews { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, minmax(90px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav reveal">
+      <div class="logo">Zinox <span>Official</span></div>
+      <div class="nav-links">
+        <button class="link-btn" data-scroll="#services">Xizmatlar</button>
+        <button class="link-btn" data-scroll="#pricing">Narx</button>
+        <button class="link-btn" data-scroll="#contact">Aloqa</button>
+        <button class="link-btn" data-scroll="#chat">Live Chat</button>
+      </div>
+    </nav>
+
+    <section class="hero reveal">
+      <div class="blob a"></div>
+      <div class="blob b"></div>
+      <h1>Zinox Official: Website, Logo, Translator, Reklama va Akkaunt Sale xizmatlari</h1>
+      <p>
+        Vizual kuchli dizayn + real funksional saytlar. Buyurtma jarayoni tez, aloqaga chiqish oson,
+        live chat orqali darhol kelishib olamiz.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://t.me/zinox_1M" target="_blank" rel="noopener noreferrer">Telegramga yozish</a>
+        <a class="btn ghost" href="tel:+998880741015">Qo'ng'iroq qilish</a>
+        <button class="btn secondary" id="openOrderModal">Buyurtma yuborish</button>
+      </div>
+      <div class="metrics">
+        <div class="metric"><small>Yakunlangan ishlar</small><strong data-count="180">0</strong></div>
+        <div class="metric"><small>Faol mijozlar</small><strong data-count="43">0</strong></div>
+        <div class="metric"><small>Javob vaqti</small><strong><span data-count="6">0</span> min</strong></div>
+        <div class="metric"><small>Reyting</small><strong>4.9/5</strong></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card reveal" id="services">
+        <div class="section-top">
+          <h2>Xizmat Katalogi</h2>
+          <span class="muted">Filtr + qidiruv bilan</span>
+        </div>
+        <input class="search" id="serviceSearch" placeholder="Xizmat qidirish..." />
+        <div class="filters" id="filters">
+          <button class="chip active" data-filter="all">Barchasi</button>
+          <button class="chip" data-filter="web">Web</button>
+          <button class="chip" data-filter="design">Design</button>
+          <button class="chip" data-filter="marketing">Marketing</button>
+          <button class="chip" data-filter="support">Support</button>
+        </div>
+
+        <div class="services" id="serviceGrid"></div>
+
+        <div class="kalk" id="pricing">
+          <h3>Narx Kalkulyatori</h3>
+          <select id="serviceType" class="control"></select>
+          <select id="priority" class="control">
+            <option value="1">Oddiy muddat</option>
+            <option value="1.25">Shoshilinch (+25%)</option>
+          </select>
+          <select id="addon" class="control">
+            <option value="0">Qo'shimcha yo'q</option>
+            <option value="25">SEO +$25</option>
+            <option value="30">Copywriting +$30</option>
+            <option value="45">Premium Support +$45</option>
+          </select>
+          <div class="price-box">
+            <div>Taxminiy narx: <strong id="finalPrice">$0</strong></div>
+            <div>Bajarish muddati: <strong id="finalTime">1-3 kun</strong></div>
+            <div>Oldindan to'lov: <strong id="prepay">$0</strong></div>
+          </div>
+        </div>
+
+        <div class="reviews">
+          <div class="review"><strong>Aziza Beauty</strong><br/>"Landing + reklama paketi 2 kunda tayyor bo'ldi."</div>
+          <div class="review"><strong>EduPro Center</strong><br/>"Telegram lead formasi orqali mijozlar oqimi oshdi."</div>
+          <div class="review"><strong>Market Hub</strong><br/>"Logo + web style bir xil konseptda chiqdi."</div>
+        </div>
+      </article>
+
+      <aside class="card reveal" id="contact">
+        <div class="section-top">
+          <h2>Aloqa</h2>
+          <span class="muted">24/7 murojaat</span>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-item">Telegram: <a target="_blank" rel="noopener noreferrer" href="https://t.me/zinox_1M">@zinox_1M</a></div>
+          <div class="contact-item">Telefon: <a href="tel:+998880741015">+998880741015</a></div>
+          <div class="contact-item">Xizmatlar: website, logo, translator, reklama, xitoy tovarlari, akkaunt sale</div>
+        </div>
+
+        <div class="faq">
+          <div class="faq-item">
+            <button class="faq-btn">Ish necha kunda bitadi?<span>+</span></button>
+            <div class="faq-body">Xizmat turiga qarab 1 kundan 7 kungacha. Kalkulyatorda taxminiy muddat chiqadi.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn">To'lov qanday bo'ladi?<span>+</span></button>
+            <div class="faq-body">Odatda 30% oldindan, qolgan qismi loyiha topshirilgach olinadi.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn">Support bormi?<span>+</span></button>
+            <div class="faq-body">Ha, standart support bepul, premium support addon sifatida mavjud.</div>
+          </div>
+        </div>
+
+        <div class="chat" id="chat">
+          <div class="chat-top">
+            <h3>Real-Time Chat</h3>
+            <span id="chatState" class="status">Ulanmoqda...</span>
+          </div>
+          <div class="messages" id="messages"></div>
+          <div class="typing" id="typingText"></div>
+          <div class="chat-controls">
+            <input id="chatName" class="input" placeholder="Ismingiz" />
+            <div class="chat-row">
+              <input id="chatInput" class="input" placeholder="Xabar yozing..." />
+              <button id="sendBtn" class="btn primary">Yuborish</button>
+            </div>
+          </div>
+          <p class="tiny">Channel: `zinox-official-chat`</p>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <div class="modal" id="orderModal">
+    <div class="modal-card">
+      <h3>Tezkor Buyurtma</h3>
+      <p class="muted">Ma'lumotni kiriting: ism, email va xizmat. So'rov bot orqali sizga keladi.</p>
+      <input class="input" id="orderName" placeholder="Ismingiz" />
+      <input class="input" id="orderEmail" type="email" placeholder="Email manzilingiz" style="margin-top:8px;" />
+      <select class="control" id="orderService" style="margin-top:8px;"></select>
+      <input class="input" id="orderNeed" placeholder="Qo'shimcha izoh (ixtiyoriy)" style="margin-top:8px;" />
+      <div class="modal-actions">
+        <button class="btn secondary" id="closeModal">Yopish</button>
+        <button class="btn primary" id="sendOrder">yuborish</button>
+      </div>
+      <p class="tiny" id="modalStatus"></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.ably.com/lib/ably.min-1.js"></script>
+  <script>
+    const TELEGRAM_USERNAME = "zinox_1M";
+    const TELEGRAM_BOT_TOKEN = "8052322271:AAFRBZyNOBzOxplqHVlwQh-XBv96S3FI85o";
+    const TELEGRAM_CHAT_ID = "8232268725";
+    const ABLY_TOKEN = "bK9tvw.WjLr-A:wvjzv1j8X9wgGxuVADGruJp06cqe2gFmwrSsti27aAE";
+    const CHANNEL_NAME = "zinox-official-chat";
+
+    const SERVICE_LIST = [
+      { id: "web-pro", name: "Website Yaratish", category: "web", price: 120, time: "2-5 kun", desc: "Landing, portfolio, biznes saytlar va konversiya optimizatsiyasi.", tag: "Top" },
+      { id: "logo-plus", name: "Logo Dizayn", category: "design", price: 50, time: "1-2 kun", desc: "Brand identity va professional logo variantlari.", tag: "Brand" },
+      { id: "translator", name: "Translator", category: "support", price: 25, time: "1 kun", desc: "Matn va biznes kontent tarjimasi (UZ/RU/EN).", tag: "Fast" },
+      { id: "ads-pack", name: "Reklama Xizmati", category: "marketing", price: 65, time: "1-3 kun", desc: "Telegram/Instagram reklama matni va kreativ yo'nalish.", tag: "Sales" },
+      { id: "china-goods", name: "Xitoy Tovarlari Xizmati", category: "support", price: 70, time: "2-6 kun", desc: "Xitoydan tovar topish, narx solishtirish va buyurtma yo'nalishi.", tag: "Import" },
+      { id: "account-sale", name: "Akkaunt Sale", category: "support", price: 40, time: "1 kun", desc: "Akkaunt savdosi bo'yicha konsultatsiya va xavfsizlik yo'riqnoma.", tag: "Support" }
+    ];
+
+    const serviceGrid = document.getElementById("serviceGrid");
+    const filters = document.getElementById("filters");
+    const serviceSearch = document.getElementById("serviceSearch");
+    const serviceType = document.getElementById("serviceType");
+    const priority = document.getElementById("priority");
+    const addon = document.getElementById("addon");
+    const finalPrice = document.getElementById("finalPrice");
+    const finalTime = document.getElementById("finalTime");
+    const prepay = document.getElementById("prepay");
+
+    let currentFilter = "all";
+
+    function createServiceCard(item) {
+      const el = document.createElement("div");
+      el.className = "service";
+      el.dataset.category = item.category;
+      el.dataset.search = `${item.name} ${item.desc}`.toLowerCase();
+      el.innerHTML = `
+        <h3>${item.name}</h3>
+        <p class="muted">${item.desc}</p>
+        <span class="tag">${item.tag}</span>
+        <div class="meta">
+          <span>Start: <strong>$${item.price}</strong></span>
+          <span>${item.time}</span>
+        </div>
+      `;
+      return el;
+    }
+
+    function renderServices() {
+      serviceGrid.innerHTML = "";
+      const query = serviceSearch.value.trim().toLowerCase();
+
+      SERVICE_LIST.forEach((item) => {
+        const matchFilter = currentFilter === "all" || item.category === currentFilter;
+        const matchSearch = !query || `${item.name} ${item.desc}`.toLowerCase().includes(query);
+        if (!matchFilter || !matchSearch) return;
+        serviceGrid.appendChild(createServiceCard(item));
+      });
+
+      if (!serviceGrid.children.length) {
+        serviceGrid.innerHTML = `<div class="service"><h3>Natija topilmadi</h3><p class="muted">Qidiruvni o'zgartirib ko'ring.</p></div>`;
+      }
+    }
+
+    function initServiceType() {
+      serviceType.innerHTML = SERVICE_LIST.map((s) => `<option value="${s.id}">${s.name} - $${s.price}</option>`).join("");
+    }
+
+    function calculate() {
+      const selected = SERVICE_LIST.find((s) => s.id === serviceType.value) || SERVICE_LIST[0];
+      const rush = Number(priority.value || 1);
+      const addOnPrice = Number(addon.value || 0);
+      const total = Math.round(selected.price * rush + addOnPrice);
+      const pre = Math.round(total * 0.3);
+
+      finalPrice.textContent = `$${total}`;
+      prepay.textContent = `$${pre}`;
+      finalTime.textContent = rush > 1 ? "12-48 soat" : selected.time;
+    }
+
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-filter]");
+      if (!btn) return;
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderServices();
+    });
+
+    serviceSearch.addEventListener("input", renderServices);
+    serviceType.addEventListener("change", calculate);
+    priority.addEventListener("change", calculate);
+    addon.addEventListener("change", calculate);
+
+    const modal = document.getElementById("orderModal");
+    const openOrderModal = document.getElementById("openOrderModal");
+    const closeModal = document.getElementById("closeModal");
+    const sendOrder = document.getElementById("sendOrder");
+    const modalStatus = document.getElementById("modalStatus");
+    const orderService = document.getElementById("orderService");
+
+    openOrderModal.addEventListener("click", () => modal.classList.add("active"));
+    closeModal.addEventListener("click", () => modal.classList.remove("active"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("active");
+    });
+
+    function initOrderServiceOptions() {
+      orderService.innerHTML = SERVICE_LIST.map((s) => `<option value="${s.name}">${s.name}</option>`).join("");
+    }
+
+    async function sendOrderToTelegram(text) {
+      const endpoint = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text
+        })
+      });
+      if (!response.ok) throw new Error("Telegram API xatolik qaytardi.");
+    }
+
+    sendOrder.addEventListener("click", async () => {
+      const name = document.getElementById("orderName").value.trim();
+      const email = document.getElementById("orderEmail").value.trim();
+      const selectedService = orderService.value;
+      const need = document.getElementById("orderNeed").value.trim();
+      const estimate = finalPrice.textContent;
+
+      if (!name || !email || !selectedService) {
+        modalStatus.textContent = "Ism, email va xizmat majburiy.";
+        modalStatus.style.color = "#b2392c";
+        return;
+      }
+
+      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!validEmail) {
+        modalStatus.textContent = "Email formati noto'g'ri.";
+        modalStatus.style.color = "#b2392c";
+        return;
+      }
+
+      const text = [
+        "Yangi buyurtma",
+        `Ism: ${name}`,
+        `Email: ${email}`,
+        `Xizmat: ${selectedService}`,
+        `Izoh: ${need || "-"}`,
+        `Taxminiy narx: ${estimate}`,
+        "Manba: Zinox Official sayt"
+      ].join("\n");
+
+      sendOrder.disabled = true;
+      sendOrder.textContent = "Yuborilmoqda...";
+      try {
+        await sendOrderToTelegram(text);
+        modalStatus.textContent = "Buyurtma yuborildi.24 soat ichida email orqali javob beramiz!";
+        modalStatus.style.color = "#0b6b55";
+      } catch (err) {
+        modalStatus.textContent = "Yuborib bo'lmadi. Botga /start yozing yoki TELEGRAM_CHAT_ID ni numeric ID ga almashtiring.";
+        modalStatus.style.color = "#b2392c";
+        window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(text)}`, "_blank");
+      } finally {
+        sendOrder.disabled = false;
+        sendOrder.textContent = "yuborish";
+      }
+    });
+
+    document.querySelectorAll("[data-scroll]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.querySelector(btn.dataset.scroll);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    document.querySelectorAll(".faq-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        item.classList.toggle("open");
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("show");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    function animateCounter(el, target) {
+      const duration = 1200;
+      const start = performance.now();
+      function frame(now) {
+        const p = Math.min((now - start) / duration, 1);
+        el.textContent = Math.floor(target * p);
+        if (p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    document.querySelectorAll("[data-count]").forEach((el) => {
+      animateCounter(el, Number(el.dataset.count || 0));
+    });
+
+    const chatState = document.getElementById("chatState");
+    const messages = document.getElementById("messages");
+    const chatName = document.getElementById("chatName");
+    const chatInput = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const typingText = document.getElementById("typingText");
+
+    let channel;
+    let typingTimer;
+
+    function setChatStatus(text, good) {
+      chatState.textContent = text;
+      if (good) {
+        chatState.style.background = "#dcfaef";
+        chatState.style.color = "#0b6b55";
+      } else {
+        chatState.style.background = "#ffe7dc";
+        chatState.style.color = "#8b3224";
+      }
+    }
+
+    function addMessage(name, text, mine) {
+      const msg = document.createElement("div");
+      msg.className = `msg ${mine ? "mine" : "other"}`;
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      msg.innerHTML = `<strong>${name}</strong>: ${text}<small>${time}</small>`;
+      messages.appendChild(msg);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function publishTyping() {
+      if (!channel) return;
+      const name = chatName.value.trim() || "Guest";
+      channel.publish("typing", { name });
+    }
+
+    function sendMessage() {
+      if (!channel) return;
+      const name = chatName.value.trim() || "Guest";
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      channel.publish("message", { name, text, at: Date.now() });
+      addMessage(name, text, true);
+      chatInput.value = "";
+    }
+
+    function initChat() {
+      try {
+        const client = new Ably.Realtime({ key: ABLY_TOKEN });
+
+        client.connection.on("connected", () => setChatStatus("Online", true));
+        client.connection.on("disconnected", () => setChatStatus("Offline", false));
+        client.connection.on("failed", () => setChatStatus("Xatolik", false));
+
+        channel = client.channels.get(CHANNEL_NAME);
+
+        channel.subscribe("message", (payload) => {
+          const data = payload.data || {};
+          const me = chatName.value.trim() || "Guest";
+          if (data.name === me) return;
+          addMessage(data.name || "User", data.text || "", false);
+        });
+
+        channel.subscribe("typing", (payload) => {
+          const data = payload.data || {};
+          const me = chatName.value.trim() || "Guest";
+          if (!data.name || data.name === me) return;
+          typingText.textContent = `${data.name} yozmoqda...`;
+          clearTimeout(typingTimer);
+          typingTimer = setTimeout(() => {
+            typingText.textContent = "";
+          }, 1100);
+        });
+      } catch (err) {
+        setChatStatus("Ishga tushmadi", false);
+      }
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+    chatInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        sendMessage();
+        return;
+      }
+      publishTyping();
+    });
+
+    initServiceType();
+    initOrderServiceOptions();
+    renderServices();
+    calculate();
+    initChat();
+  </script>
+</body>
+</html>
